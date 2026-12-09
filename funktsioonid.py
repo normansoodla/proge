@@ -77,3 +77,60 @@ def signaalid(MAx, MAy):    #MAx on pikema perioodi keskmiste jarjend, MAy on l�
 
         eelmine = olek      #omistame muutujale eelmine praeguse oleku, et seda järgmise iteratsiooni puhul võrrelda
     return signaalid        #funktsioon tagastab signaalide järjendi, mis on sama pikk kui sisendjärjendid
+
+def backtest(hinnad, signaalid, algkapital=1000, kulu=0.001):
+    #Simuleerib kauplemist signaalide põhjal. Signaali järgi tehakse tehing järgmise päeva hinnaga (signaal päeval i-1 → tehing päeval i).
+    raha = algkapital #vaba raha
+    aktsiad = 0 #aktsiate arv
+    kapital = [algkapital] #kapitali jarjend päevast päeva
+    tehingud = [] #järjend, mis sisaldab sõnastikku tehingute info kohta
+    avatud = {} #vaba sõnastik, kuhu salvestada tehingu andmed
+    for i in range(1, len(hinnad)): #tsükkel, mis käib läbi ajavahemiku, tuvastab signaali ning ostab/müüb aktsiad
+        if signaalid[i-1] == 'buy' and raha > 0: #kui signaal on osta ja aktsaid ei omata, ostab programm kogu kapitali eest aktsiaid
+            aktsiad = (raha * (1 - kulu) / hinnad[i])
+            raha = 0
+            avatud['ost'] = i #tehingu kuupäev salvestatakse 
+            avatud['ostuhind'] = hinnad[i] #ostuhind salvestatakse
+            
+        elif signaalid[i-1] == 'sell' and aktsiad > 0: #kui signaal on müü ja omatakse aktsiaid, müüakse kõik aktsiad maha
+            raha = aktsiad * hinnad[i] * (1 - kulu)
+            aktsiad = 0
+            avatud['myyk'] = i #müügikuupäev salvestatakse
+            avatud['myygihind'] = hinnad[i] #müügihind salvestatakse
+            tulemus = avatud['myygihind'] / avatud['ostuhind'] - 1 #arvutatakse tehingu tulemus ja samuti salvestatakse
+            avatud['tulemus'] = tulemus
+            tehingud.append(avatud) #lõplik tehing jäädvustatakse tehingute järjendisse
+            avatud = {} #vaba sõnastik tehakse tühjaks uue tehingu jaoks
+        
+        kapital.append(raha + aktsiad * hinnad[i]) #pärast igat tsüklit leitakse hetkese kapitali väärtus päeva kohta ning salvestatakse 
+    
+    if avatud != {}: #juhuks kui perioodi lõppedes jääb tehing avatuks leitakse potentsiaalne tehingu tulemus ja lisatakse see sõnastikku
+        avatud['myyk'] = None
+        avatud['myygihind'] = hinnad[-1]
+        avatud['tulemus'] = avatud['myygihind'] / avatud['ostuhind'] - 1
+        tehingud.append(avatud)    
+    return kapital, tehingud #funktsioon tagastab kapitali järjendi ja tehingute andmete sõnastiku
+
+def buy_and_hold(hinnad, algkapital=1000, kulu=0.001, algus=0): #funktsioon, mis arvutab ostmise ja hoidmise strateegia tulemuse
+    kapital = []
+    aktsiad = algkapital / hinnad[algus] * (1 - kulu) #võimalik aktsiate ostmisarv
+    for i in range(len(hinnad)): #tsükkel teeb aktsia väärtusest päevast päeva järjendi
+        if i < algus: #kontrollib kas tsükkel on jõudnud fikseeritud alguspäevani
+            kapital.append(algkapital) #kui tsükkel on päeva peal, mis on enne ostmispäeva, lisatakse järjendisse algkapitali summa
+        else:
+            kapital.append(aktsiad * hinnad[i]) #kui tsükkel on ostmispäevani jõudnud, arvutatakse päeva kapitali väärtus
+    return kapital #tagastatakse päevast päeva kapitalide järjend
+
+def tootlus(kapital): #arvutab perioodi(kapitali järjendist) tootlikuse
+    return kapital[-1] / kapital[0] - 1 #jagab viimase väärtuse ja esimese väärtuse, et leida kasvuprotsent
+
+def suurim_langus(kapital): #arvutab perioodi suurima protsentuaalse languse
+    tipp = 0
+    langus = 0
+    for i in kapital: #käib järjendi läbi
+        if i > tipp: #omistab muutujale tipp viimase kõrgeima väärtuse
+            tipp = i
+        langus_tana = i / tipp - 1 #arvutab tol päeval toimunud languse protsendi võrreldes tipuga
+        if langus_tana < langus: #kui langus tipust on perioodi siiamaani suurim, siis see salvestatakse 
+            langus = langus_tana
+    return langus #tagastatakse langusprotsent
