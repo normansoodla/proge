@@ -1,10 +1,9 @@
-from funktsioonid import laadi_andmed, liikuv_keskmine, signaalid # Impordib funktsioonid
+from funktsioonid import laadi_andmed, liikuv_keskmine, signaalid, küsi_tähis, küsi_kuupäev, küsi_periood, küsi_perioodid, prindi_tulemused, joonista_graafik, backtest, buy_and_hold
 
 def main():
    
-    tähis = input("Sisesta aktsia sümbol (näiteks AAPL, MSFT): ") # Küsib kasutajalt aktsia tähist.
-    algus = input("Sisesta alguskuupäev (AAAA-KK-PP): ") # Küsib kasutajalt alguskuupäeva.
-    lõpp = input("Sisesta lõppkuupäev (AAAA-KK-PP): ") # Küsib kasutajalt lõppkuupäeva.
+    tähis = küsi_tähis() # Küsib kasutajalt aktsia tähist.
+    algus, lõpp = küsi_kuupäev() # Küsib kasutajalt algus- ja lõppkuupäeva.
     
     andmed = laadi_andmed(tähis, algus, lõpp) # Kutsub välja funktsiooni andemte allalaadimiseks.
 
@@ -12,15 +11,14 @@ def main():
         return # Kui laadimine ebaõnnestus, lõpetab programmi töö.
 
     hinnad = andmed["Close"].squeeze().tolist() # Võtab tabelist sulgemishinnad ja teeb nendest järjendi.
-    lühike_n = int(input("Sisesta lühiajalise liikuva keskmise periood (naturaalarv, nt. 20): ")) # Küsib kasutajalt lühiajalise liikuva keskmise perioodi.
-    pikk_n = int(input("Sisesta pikaajalise liikuva keskmise periood (naturaalarv, nt. 50): ")) # Küsib kasutajalt pikaajalise liikuva keskmise perioodi.
+    lühike_n, pikk_n = küsi_perioodid() # Küsib kasutajalt liikuvate keskmiste perioodid.
 
     lühike_keskmine = liikuv_keskmine(hinnad, lühike_n) # Arvutab lühiajalise liikuva keskmise.
     pikk_keskmine = liikuv_keskmine(hinnad, pikk_n) # Arvutab pikaajalise liikuva keskmise.
 
     tulemused = signaalid(pikk_keskmine, lühike_keskmine) # Arvutab signaalid lühikese ja pika liikuva keskmise põhjal.
 
-    signaal_leitud = False # Muutuja väärtusega False, mis näitab, et signaale pole.
+    signaal_leitud = False
     for i in range(len(tulemused)): # Käib tulemused indeksi põhjal läbi
        kuupäev = andmed.index[i] # Võtab vastava kuupäeva
        signaal = tulemused[i] # Võtab vastava signaali
@@ -34,5 +32,11 @@ def main():
     if not signaal_leitud: # Kui signaali ei leitud, väljastab teate.
         print("Antud ajavahemikus signaale ei leitud.") # Kui signaale ei leitud, kuvab teate.
 
+    kapital, tehingud = backtest(hinnad, tulemused) # Simuleerib kauplemist signaalide põhjal.
+    kapital_bh = buy_and_hold(hinnad) # Arvutab võrdluseks buy-and-hold strateegia tulemuse.
+
+    prindi_tulemused(kapital, kapital_bh, kapital, andmed.index)
+    joonista_graafik(andmed.index, hinnad, lühike_keskmine, pikk_keskmine, tulemused, kapital, kapital_bh) 
+    
 if __name__ == "__main__":
     main() # Käivitab programmi peamise funktsiooni 

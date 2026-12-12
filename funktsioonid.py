@@ -127,7 +127,7 @@ def küsi_perioodid():
         else:
             print("Lühiajaline periood peab olema väiksem kui pikaajaline periood. Palun proovi uuesti.")
 
-def prindi_tulemused (tehingud, kaptial, kapital_bh, kuupäevad):
+def prindi_tulemused (tehingud, kapital, kapital_bh, kuupäevad):
     strateegia_tootlus = tootlus(kapital)
     bh_tootlus = tootlus(kapital_bh)
 
@@ -149,7 +149,41 @@ def prindi_tulemused (tehingud, kaptial, kapital_bh, kuupäevad):
     else:
         i = 1
         for tehing in tehingud:
-            
+            ostukuupäev = kuupäevad[tehing['ost']].date() # 'ost' on päeva indeks, mitte kuupäev
+
+            if tehing['myyk'] is None:
+                müügikuupäev = '(avatud)'
+            else:
+                müügikuupäev = kuupäevad[tehing['myyk']].date()
+
+            print(f'{i}. Ost: {ostukuupäev} hinnaga {tehing["ostuhind"]:.2f} $ | Müük: {müügikuupäev} hinnaga {tehing["myygihind"]:.2f} $ | Tulemus: {tehing["tulemus"]:+.1%}')
+            i += 1
+
+def joonista_graafik(kuupäevad, hinnad, lühike_keskmine, pikk_keskmine, signaalid, kapital, kapital_bh):
+    joonis, (ülemine, alumine) = plt.subplots(2, 1, figsize=(12, 8), sharex=True)
+    ülemine.plot(kuupäevad, hinnad, label='Sulgemishind')
+    ülemine.plot(kuupäevad, lühike_keskmine, label='Lühike keskmine')
+    ülemine.plot(kuupäevad, pikk_keskmine, label='Pikk keskmine')
+
+    for i in range(len(signaalid)):
+        if signaalid[i] == 'buy':
+            ülemine.scatter(kuupäevad[i], hinnad[i], marker='^', color='green', s=100, zorder=3) #ROheline nool üles, osta
+        elif signaalid[i] == 'sell':
+            ülemine.scatter(kuupäevad[i], hinnad[i], marker='v', color='red', s=100, zorder=3) #Punane nool alla, müü
+
+    ülemine.set_title('Aktsia hind ja liikuvad keskmised')
+    ülemine.set_ylabel('Hind ($)')
+    ülemine.legend()
+
+    alumine.plot(kuupäevad, kapital, label='Liikuvate keskmiste strateegia')
+    alumine.plot(kuupäevad, kapital_bh, label='Buy and Hold strateegia')
+    alumine.set_title('Portfelli väärtus')
+    alumine.set_xlabel('Kuupäev')
+    alumine.set_ylabel('Väärtus ($)')
+    alumine.legend()
+
+    plt.tight_layout()
+    plt.show()
 
 def backtest(hinnad, signaalid, algkapital=1000, kulu=0.001):
     #Simuleerib kauplemist signaalide põhjal. Signaali järgi tehakse tehing järgmise päeva hinnaga (signaal päeval i-1 → tehing päeval i).
