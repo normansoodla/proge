@@ -1,8 +1,9 @@
 import yfinance as yf # Impordib Yahoo Finance'i teegi, et saaksime aktsiaandmeid alla laadida.
 import pandas as pd # Impordib Pandas teegi, et saaksime andmeid töödelda ja analüüsida.
 import matplotlib.pyplot as plt # Impordib Matplotlib teegi, et saaksime andmeid visualiseerida.
+from datetime import datetime # Impordib datetime teegi, et saaksime kuupäevi töödelda.
 
-def laadi_andmed(tähis, algus, lõpp): # Defineerib funktsiooni parmeetritega tähis, algus, lõpp.
+def laadi_andmed(tähis, algus, lõpp): # Defineerib funktsiooni parameetritega tähis, algus, lõpp.
     try: # Alustab veakäsitlust, et programm ei katkeks vea tekkimisel.
         andmed = yf.download( # Laeb valitud aktsia andmed tabelina alla.
             tähis, # Määrab, milise aktsia andmeid soovitakse.
@@ -12,7 +13,7 @@ def laadi_andmed(tähis, algus, lõpp): # Defineerib funktsiooni parmeetritega t
             progress=True # Näitab terminalis kasutajale allalaadimise edenemist.
         )
 
-        if andmed.empty: # Kontrollib, kas allalaaditud tabel on tühi, mis tähendab, et eandmeid ei leitud.
+        if andmed.empty: # Kontrollib, kas allalaaditud tabel on tühi, mis tähendab, et andmeid ei leitud.
             raise ValueError("Aktsia andmeid ei leitud.") # Tekitab vea, kui andmeid ei leitud.
 
         return andmed # Tagastab allalaaditud andmed.
@@ -77,6 +78,78 @@ def signaalid(MAx, MAy):    #MAx on pikema perioodi keskmiste jarjend, MAy on l�
 
         eelmine = olek      #omistame muutujale eelmine praeguse oleku, et seda järgmise iteratsiooni puhul võrrelda
     return signaalid        #funktsioon tagastab signaalide järjendi, mis on sama pikk kui sisendjärjendid
+
+def küsi_tähis(): # Küsib kasutajalt aktsia sümbolit ja kontrollib seda.
+    while True:
+        tähis = input("Sisesta aktsia sümbol (näiteks AAPL või MSFT): ").strip().upper() # Küsib kasutajalt aktsia tähist.
+
+        if tähis != "": # Kontrollib, et sisestus tühi poleks.
+            return tähis # Kui sisestus pole tühi, tagastab selle.
+        else:
+            print("Sisestus ei tohi olla tühi. Palun proovi uuesti.") # Kui sisestus on tühi, kuvab teate ja palub uuesti proovida.
+
+def küsi_kuupäev(tekst): # Küsib kasutajalt kuupäeva ja kontrollib selle formaati.
+    while True:
+        kuupäev = input(tekst).strip()
+
+        try:
+            datetime.strptime(kuupäev, "%Y-%m-%d") # Kontrollib, kas kuupäev on õiges formaadis.
+            return kuupäev # Kui kuupäev on õiges formaadis, tagastab selle.
+        except ValueError:
+            print("Kuupäev peab olema formaadis AAAA-KK-PP. Palun proovi uuesti.") # Kui kuupäev pole õiges formaadis, kuvab teate ja palub uuesti proovida.
+
+def küsi_kuupäevad(): # Kontrollib, et algus kuupäev oleks enne lõppkuupäeva.
+    while True:
+        algus = küsi_kuupäev("Sisesta alguskuupäev (AAAA-KK-PP): ")
+        lõpp = küsi_kuupäev("Sisesta lõppkuupäev (AAAA-KK-PP): ")
+        if algus < lõpp:
+            return algus, lõpp
+        else:
+            print("Alguskuupäev peab olema enne lõppkuupäeva. Palun proovi uuesti.")
+
+def küsi_periood(tekst): # Küsib kasutajatlt liikuva keskmise perioodi ja kontrollib selle formaati.
+    while True:
+        try:
+            periood = int(input(tekst)) # Küsib kasutajalt perioodi ja teisendab selle täisarvuks.
+            if periood > 1:
+                return periood
+            else:
+                print("Periood peab olema suurem kui 1. Palun proovi uuesti.")
+        except ValueError:
+            print("Periood peab olema naturaalarv. Palun proovi uuesti.")
+
+def küsi_perioodid():
+    while True:
+        lühike_n = küsi_periood("Sisesta lühiajalise liikuva keskmise periood (naturaalarv, mis on suurem kui 1, nt. 20): ")
+        pikk_n = küsi_periood("Sisesta pikaajalise liikuva keskmise periood (naturaalarv, mis on suurem kui 1, nt. 50): ")
+        if lühike_n < pikk_n:
+            return lühike_n, pikk_n
+        else:
+            print("Lühiajaline periood peab olema väiksem kui pikaajaline periood. Palun proovi uuesti.")
+
+def prindi_tulemused (tehingud, kaptial, kapital_bh, kuupäevad):
+    strateegia_tootlus = tootlus(kapital)
+    bh_tootlus = tootlus(kapital_bh)
+
+    strateegia_langus = suurim_langus(kapital)
+    bh_langus = suurim_langus(kapital_bh)
+
+    print("\n Aktsiaanalüüsi tulemused")
+   
+    print("\n Strateegiate tulemused")
+    print(f"Liikuvate keskmiste strateegia tootlus: {strateegia_tootlus:+.1%}")
+    print(f"Buy and Hold strateegia tootlus: {bh_tootlus:+.1%}")
+    print(f"Liikuvate keskmiste strateegia suurim langus: {strateegia_langus:.1%}")
+    print(f"Buy and Hold strateegia suurim langus: {bh_langus:.1%}")
+
+    print("\n Tehingute ajalugu:")
+
+    if len(tehingud) == 0:
+        print("Antud ajavahemikus tehinguid ei toimunud.")
+    else:
+        i = 1
+        for tehing in tehingud:
+            
 
 def backtest(hinnad, signaalid, algkapital=1000, kulu=0.001):
     #Simuleerib kauplemist signaalide põhjal. Signaali järgi tehakse tehing järgmise päeva hinnaga (signaal päeval i-1 → tehing päeval i).
