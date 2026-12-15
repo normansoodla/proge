@@ -52,12 +52,16 @@ Programmi testiti kahel erineval turuperioodil. Mõlemal juhul kasutati liikuvai
 
 | Aktsia | Periood | Turg | Strateegia tootlus | Buy-and-hold tootlus | Strateegia suurim langus | Buy-and-hold suurim langus | Tehinguid (kasumlikke) |
 |---|---|---|---|---|---|---|---|
-| AAPL | 13.04.2023 – 09.11.2026 | tõusev | … | … | … | … | … (…) |
-| SPY | 01.01.2007 – 31.12.2010 | langev (2008. a kriis) | … | … | … | … | … (…) |
+| AAPL | 13.04.2023 – 09.11.2026 | tõusev | +40,6% | +85,9% | −23,9% | −33,4% | 11 (6) |
+| SPY | 01.01.2007 – 31.12.2010 | langev (2008. a kriis) | +2,7% | −2,0% | −28,9% | −55,2% | 11 (5) |
 
 ### Järeldused
 
-<!-- Kirjutage 2–3 lauset oma numbrite põhjal, vt allolevat näidet -->
+Tõusval turul (AAPL) teenis liikuvate keskmiste strateegia ligi poole vähem kui buy-and-hold (+40,6% vs +85,9%). Ristumise signaalid tulevad hilinemisega, nii et osa tõusust jääb turult väljas olles vahele. Samas oli strateegia suurim langus väiksem (−23,9% vs −33,4%).
+
+Kriisiperioodil (SPY 2007–2010) oli strateegia buy-and-hold'ist parem: tootlus oli +2,7% vs −2,0% ja suurim langus peaaegu poole väiksem (−28,9% vs −55,2%), sest müügisignaal viis 2008. aasta krahhi ajal turult välja.
+
+Kokkuvõttes ei tõsta MA20/MA50 ristumine meie testides tootlust, vaid vähendab eelkõige riski ehk suurimat langust. Kasumlikud olid umbes pooled tehingud (6/11 ja 5/11), seega tuleb strateegia tulu mõnest suurest tehingust, mitte sellest, et enamik tehinguid õnnestuks.
 
 ## NB!
 
