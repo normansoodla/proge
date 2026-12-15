@@ -1,3 +1,7 @@
+# Teema: Aktsiahinna analüüs liikuvate keskmiste abil
+# Autorid: Norman Soodla, Karl Oskar Veidebaum
+# Allikad: yfinance, pandas ja matplotlib dokumentatsioon; Claude (vt README)
+
 import yfinance as yf # Impordib Yahoo Finance'i teegi, et saaksime aktsiaandmeid alla laadida.
 import pandas as pd # Impordib Pandas teegi, et saaksime andmeid töödelda ja analüüsida.
 import matplotlib.pyplot as plt # Impordib Matplotlib teegi, et saaksime andmeid visualiseerida.
