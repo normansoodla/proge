@@ -46,6 +46,19 @@ python main.py
 ```
 5. Sisesta programmi küsitavad andmed.
 
+## Testimise tulemused
+
+Programmi testiti kahel erineval turuperioodil. Mõlemal juhul kasutati liikuvaid keskmisi MA20 ja MA50, algkapitali 1000 $ ja tehingukulu 0,1%. Buy-and-hold'i võrdlus algab samast päevast, kust strateegia saab esimest korda signaali anda (pika keskmise esimene päev).
+
+| Aktsia | Periood | Turg | Strateegia tootlus | Buy-and-hold tootlus | Strateegia suurim langus | Buy-and-hold suurim langus | Tehinguid (kasumlikke) |
+|---|---|---|---|---|---|---|---|
+| AAPL | 13.04.2023 – 09.11.2026 | tõusev | … | … | … | … | … (…) |
+| SPY | 01.01.2007 – 31.12.2010 | langev (2008. a kriis) | … | … | … | … | … (…) |
+
+### Järeldused
+
+<!-- Kirjutage 2–3 lauset oma numbrite põhjal, vt allolevat näidet -->
+
 ## NB!
 
 Programmi tuvastatud ostu- ja müügisignaalid tulenevad vanade andmete analüüsist. Need ei taga tulevikus tootlust ega kujuta endast investeerimissoovitusi.
