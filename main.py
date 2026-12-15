@@ -5,7 +5,7 @@
 from funktsioonid import laadi_andmed, liikuv_keskmine, signaalid, küsi_tähis, küsi_kuupäev, küsi_periood, küsi_perioodid, prindi_tulemused, joonista_graafik, backtest, buy_and_hold, küsi_kuupäevad
 
 def main():
-   """Küsib kasutajalt sisendid, laadib andmed, arvutab signaalid ja backtesti
+    """Küsib kasutajalt sisendid, laadib andmed, arvutab signaalid ja backtesti
     ning kuvab tulemused ja graafiku."""
    
     tähis = küsi_tähis() # Küsib kasutajalt aktsia tähist.
@@ -19,9 +19,9 @@ def main():
     hinnad = andmed["Close"].squeeze().tolist() # Võtab tabelist sulgemishinnad ja teeb nendest järjendi.
     lühike_n, pikk_n = küsi_perioodid() # Küsib kasutajalt liikuvate keskmiste perioodid.
 
-   if len(hinnad) <= pikk_n: #kontrollib kas andmed on korrektsed
-    print("Liiga vähe andmeid. Vali pikem ajavahemik või lühem periood.")
-    return
+    if len(hinnad) <= pikk_n: #kontrollib kas andmed on korrektsed
+        print("Liiga vähe andmeid. Vali pikem ajavahemik või lühem periood.")
+        return
    
     lühike_keskmine = liikuv_keskmine(hinnad, lühike_n) # Arvutab lühiajalise liikuva keskmise.
     pikk_keskmine = liikuv_keskmine(hinnad, pikk_n) # Arvutab pikaajalise liikuva keskmise.
