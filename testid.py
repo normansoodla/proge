@@ -8,11 +8,15 @@ hinnad = [10, 10, 10, 12, 12, 15, 15, 14, 14, 14]
 
 
 def umbes(a, b, tapsus=0.01):
+    """Kontrollib, kas kaks ujukomaarvu erinevad vähem kui `tapsus` võrra."""
+    
     #Kontrollib, kas kaks ujukomaarvu on piisavalt lähedal
     return abs(a - b) < tapsus
 
 
 def test_tavaline_tehing():
+     """Testib backtest'i ühe ostu ja müügiga ilma tehingukuludeta."""
+    
     signaalid = [None] * 10        # 10 korda None
     signaalid[2] = 'buy'
     signaalid[6] = 'sell'
