@@ -1,9 +1,9 @@
-from funktsioonid import laadi_andmed, liikuv_keskmine, signaalid, küsi_tähis, küsi_kuupäev, küsi_periood, küsi_perioodid, prindi_tulemused, joonista_graafik, backtest, buy_and_hold
+from funktsioonid import laadi_andmed, liikuv_keskmine, signaalid, küsi_tähis, küsi_kuupäev, küsi_periood, küsi_perioodid, prindi_tulemused, joonista_graafik, backtest, buy_and_hold, küsi_kuupäevad
 
 def main():
    
     tähis = küsi_tähis() # Küsib kasutajalt aktsia tähist.
-    algus, lõpp = küsi_kuupäev() # Küsib kasutajalt algus- ja lõppkuupäeva.
+    algus, lõpp = küsi_kuupäevad() # Küsib kasutajalt algus- ja lõppkuupäeva.
     
     andmed = laadi_andmed(tähis, algus, lõpp) # Kutsub välja funktsiooni andemte allalaadimiseks.
 
@@ -35,7 +35,7 @@ def main():
     kapital, tehingud = backtest(hinnad, tulemused) # Simuleerib kauplemist signaalide põhjal.
     kapital_bh = buy_and_hold(hinnad) # Arvutab võrdluseks buy-and-hold strateegia tulemuse.
 
-    prindi_tulemused(kapital, kapital_bh, kapital, andmed.index)
+    prindi_tulemused(tehingud, kapital, kapital_bh, andmed.index)
     joonista_graafik(andmed.index, hinnad, lühike_keskmine, pikk_keskmine, tulemused, kapital, kapital_bh) 
     
 if __name__ == "__main__":
