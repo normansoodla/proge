@@ -15,7 +15,7 @@ def umbes(a, b, tapsus=0.01):
 
 
 def test_tavaline_tehing():
-     """Testib backtest'i ühe ostu ja müügiga ilma tehingukuludeta."""
+    """Testib backtest'i ühe ostu ja müügiga ilma tehingukuludeta."""
     
     signaalid = [None] * 10        # 10 korda None
     signaalid[2] = 'buy'
