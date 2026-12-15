@@ -8,6 +8,9 @@ import matplotlib.pyplot as plt # Impordib Matplotlib teegi, et saaksime andmeid
 from datetime import datetime # Impordib datetime teegi, et saaksime kuupäevi töödelda.
 
 def laadi_andmed(tähis, algus, lõpp): # Defineerib funktsiooni parameetritega tähis, algus, lõpp.
+    """Laadib Yahoo Finance'ist aktsia hinnaandmed antud ajavahemikus.
+    Tagastab pandas DataFrame'i või None, kui andmeid ei leitud või tekkis viga."""
+    
     try: # Alustab veakäsitlust, et programm ei katkeks vea tekkimisel.
         andmed = yf.download( # Laeb valitud aktsia andmed tabelina alla.
             tähis, # Määrab, milise aktsia andmeid soovitakse.
@@ -25,6 +28,9 @@ def laadi_andmed(tähis, algus, lõpp): # Defineerib funktsiooni parameetritega 
         print("Andmete laadimisel tekkis viga ", viga)
         return None
 def liikuv_keskmine(hinnad, n):     #hinnad on hindade järjend, n on paevade arv
+     """Arvutab hindade n-päeva liikuva keskmise.
+    Tagastab hindadega sama pika järjendi, mille esimesed n-1 väärtust on None."""
+    
     tulemus = []                    #järjend, kuhu salvestatakse liikuvate keskmiste väärtused
     for i in range(len(hinnad)):    #tsükkel, et luua keskmiste järjend
         if i >= n - 1:              #n-1, sest esimene liikuv keskmine saab tekkida alles siis, kui on olemas n väärtust ning indeksid algavad 0-st
@@ -36,6 +42,9 @@ def liikuv_keskmine(hinnad, n):     #hinnad on hindade järjend, n on paevade ar
 
 
 def signaalid(MAx, MAy):    #MAx on pikema perioodi keskmiste jarjend, MAy on lühema perioodi keskmiste jarjend, mõlemad on endiselt hinnad järjendiga sama pikkused
+    """Leiab ostu- ja müügisignaalid pika (MAx) ja lühikese (MAy) liikuva keskmise ristumistest.
+    Tagastab sama pika järjendi väärtustega 'buy', 'sell', 'neutral' või None."""
+    
     signaalid = [None]      #järjend, kuhu salvestatakse signaalid, alguses None, sest päeval 0 signaali ei saa olla, sest pole eelmist päeva
     eelmine = None          #muutuja, mis salvestab eelmise signaali oleku, et seda järgmisega võrrelda ja potentsiaalne üleminek tuvastada, alguses None, sest i - 1 korral tuleks i = -1 ning alguses pole varasemaid olekuid teada
 
@@ -84,6 +93,8 @@ def signaalid(MAx, MAy):    #MAx on pikema perioodi keskmiste jarjend, MAy on l�
     return signaalid        #funktsioon tagastab signaalide järjendi, mis on sama pikk kui sisendjärjendid
 
 def küsi_tähis(): # Küsib kasutajalt aktsia sümbolit ja kontrollib seda.
+    """Küsib kasutajalt aktsia sümbolit, kuni see pole tühi. Tagastab selle suurtähtedega."""
+    
     while True:
         tähis = input("Sisesta aktsia sümbol (näiteks AAPL või MSFT): ").strip().upper() # Küsib kasutajalt aktsia tähist.
 
@@ -93,6 +104,9 @@ def küsi_tähis(): # Küsib kasutajalt aktsia sümbolit ja kontrollib seda.
             print("Sisestus ei tohi olla tühi. Palun proovi uuesti.") # Kui sisestus on tühi, kuvab teate ja palub uuesti proovida.
 
 def küsi_kuupäev(tekst): # Küsib kasutajalt kuupäeva ja kontrollib selle formaati.
+    """Küsib kasutajalt kuupäeva (näidates teksti `tekst`), kuni see on kujul AAAA-KK-PP.
+    Tagastab kuupäeva sõnena."""
+    
     while True:
         kuupäev = input(tekst).strip()
 
@@ -103,6 +117,8 @@ def küsi_kuupäev(tekst): # Küsib kasutajalt kuupäeva ja kontrollib selle for
             print("Kuupäev peab olema formaadis AAAA-KK-PP. Palun proovi uuesti.") # Kui kuupäev pole õiges formaadis, kuvab teate ja palub uuesti proovida.
 
 def küsi_kuupäevad(): # Kontrollib, et algus kuupäev oleks enne lõppkuupäeva.
+    """Küsib algus- ja lõppkuupäeva, kuni algus on enne lõppu. Tagastab paari (algus, lõpp)."""
+    
     while True:
         algus = küsi_kuupäev("Sisesta alguskuupäev (AAAA-KK-PP): ")
         lõpp = küsi_kuupäev("Sisesta lõppkuupäev (AAAA-KK-PP): ")
@@ -112,6 +128,8 @@ def küsi_kuupäevad(): # Kontrollib, et algus kuupäev oleks enne lõppkuupäev
             print("Alguskuupäev peab olema enne lõppkuupäeva. Palun proovi uuesti.")
 
 def küsi_periood(tekst): # Küsib kasutajatlt liikuva keskmise perioodi ja kontrollib selle formaati.
+      """Küsib liikuva keskmise perioodi, kuni see on täisarv, mis on suurem kui 1. Tagastab selle."""
+    
     while True:
         try:
             periood = int(input(tekst)) # Küsib kasutajalt perioodi ja teisendab selle täisarvuks.
@@ -123,6 +141,9 @@ def küsi_periood(tekst): # Küsib kasutajatlt liikuva keskmise perioodi ja kont
             print("Periood peab olema naturaalarv. Palun proovi uuesti.")
 
 def küsi_perioodid():
+    """Küsib lühikese ja pika perioodi, kuni lühike on pikast väiksem.
+    Tagastab paari (lühike_n, pikk_n)."""
+    
     while True:
         lühike_n = küsi_periood("Sisesta lühiajalise liikuva keskmise periood (naturaalarv, mis on suurem kui 1, nt. 20): ")
         pikk_n = küsi_periood("Sisesta pikaajalise liikuva keskmise periood (naturaalarv, mis on suurem kui 1, nt. 50): ")
@@ -132,6 +153,9 @@ def küsi_perioodid():
             print("Lühiajaline periood peab olema väiksem kui pikaajaline periood. Palun proovi uuesti.")
 
 def prindi_tulemused (tehingud, kapital, kapital_bh, kuupäevad):
+    """Prindib strateegia ja buy-and-hold'i tootluse ning suurima languse
+    ja seejärel kõikide tehingute tabeli koos kuupäevade, hindade ja tulemustega."""
+    
     strateegia_tootlus = tootlus(kapital)
     bh_tootlus = tootlus(kapital_bh)
 
@@ -164,6 +188,9 @@ def prindi_tulemused (tehingud, kapital, kapital_bh, kuupäevad):
             i += 1
 
 def joonista_graafik(kuupäevad, hinnad, lühike_keskmine, pikk_keskmine, signaalid, kapital, kapital_bh):
+    """Joonistab kaks graafikut: üleval hind, liikuvad keskmised ja signaalid (▲ ost, ▼ müük),
+    all strateegia ja buy-and-hold'i portfelli väärtus ajas."""
+    
     joonis, (ülemine, alumine) = plt.subplots(2, 1, figsize=(12, 8), sharex=True)
     ülemine.plot(kuupäevad, hinnad, label='Sulgemishind')
     ülemine.plot(kuupäevad, lühike_keskmine, label='Lühike keskmine')
@@ -189,8 +216,11 @@ def joonista_graafik(kuupäevad, hinnad, lühike_keskmine, pikk_keskmine, signaa
     plt.tight_layout()
     plt.show()
 
-def backtest(hinnad, signaalid, algkapital=1000, kulu=0.001):
-    #Simuleerib kauplemist signaalide põhjal. Signaali järgi tehakse tehing järgmise päeva hinnaga (signaal päeval i-1 → tehing päeval i).
+def backtest(hinnad, signaalid, algkapital=1000, kulu=0.001): #Simuleerib kauplemist signaalide põhjal. Signaali järgi tehakse tehing järgmise päeva hinnaga (signaal päeval i-1 → tehing päeval i).
+     """Simuleerib kauplemist signaalide põhjal. Tehing tehakse signaalile järgneva päeva hinnaga.
+    Tagastab (kapital, tehingud): kapital on portfelli väärtus iga päeva kohta,
+    tehingud on sõnastike järjend võtmetega ost, ostuhind, myyk, myygihind, tulemus."""
+    
     raha = algkapital #vaba raha
     aktsiad = 0 #aktsiate arv
     kapital = [algkapital] #kapitali jarjend päevast päeva
@@ -223,6 +253,9 @@ def backtest(hinnad, signaalid, algkapital=1000, kulu=0.001):
     return kapital, tehingud #funktsioon tagastab kapitali järjendi ja tehingute andmete sõnastiku
 
 def buy_and_hold(hinnad, algkapital=1000, kulu=0.001, algus=0): #funktsioon, mis arvutab ostmise ja hoidmise strateegia tulemuse
+    """Arvutab portfelli väärtuse iga päeva kohta, kui aktsia osteti päeval `algus` ja seda hoiti lõpuni.
+    Enne ostupäeva on väärtus algkapital."""
+
     kapital = []
     aktsiad = algkapital / hinnad[algus] * (1 - kulu) #võimalik aktsiate ostmisarv
     for i in range(len(hinnad)): #tsükkel teeb aktsia väärtusest päevast päeva järjendi
@@ -233,9 +266,13 @@ def buy_and_hold(hinnad, algkapital=1000, kulu=0.001, algus=0): #funktsioon, mis
     return kapital #tagastatakse päevast päeva kapitalide järjend
 
 def tootlus(kapital): #arvutab perioodi(kapitali järjendist) tootlikuse
+    """Arvutab perioodi tootluse kapitali järjendist. Tagastab nt 0.4 = +40%."""
+
     return kapital[-1] / kapital[0] - 1 #jagab viimase väärtuse ja esimese väärtuse, et leida kasvuprotsent
 
 def suurim_langus(kapital): #arvutab perioodi suurima protsentuaalse languse
+    """Leiab suurima languse senisest tipust. Tagastab negatiivse arvu (nt -0.2 = -20%) või 0."""
+    
     tipp = 0
     langus = 0
     for i in kapital: #käib järjendi läbi
