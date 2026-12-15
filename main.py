@@ -1,3 +1,7 @@
+# Teema: Aktsiahinna analüüs liikuvate keskmiste abil
+# Autorid: Norman Soodla, Karl Oskar Veidebaum
+# Allikad: yfinance, pandas ja matplotlib dokumentatsioon; Claude (vt README)
+
 from funktsioonid import laadi_andmed, liikuv_keskmine, signaalid, küsi_tähis, küsi_kuupäev, küsi_periood, küsi_perioodid, prindi_tulemused, joonista_graafik, backtest, buy_and_hold, küsi_kuupäevad
 
 def main():
@@ -13,6 +17,10 @@ def main():
     hinnad = andmed["Close"].squeeze().tolist() # Võtab tabelist sulgemishinnad ja teeb nendest järjendi.
     lühike_n, pikk_n = küsi_perioodid() # Küsib kasutajalt liikuvate keskmiste perioodid.
 
+   if len(hinnad) <= pikk_n: #kontrollib kas andmed on korrektsed
+    print("Liiga vähe andmeid. Vali pikem ajavahemik või lühem periood.")
+    return
+   
     lühike_keskmine = liikuv_keskmine(hinnad, lühike_n) # Arvutab lühiajalise liikuva keskmise.
     pikk_keskmine = liikuv_keskmine(hinnad, pikk_n) # Arvutab pikaajalise liikuva keskmise.
 
@@ -33,7 +41,7 @@ def main():
         print("Antud ajavahemikus signaale ei leitud.") # Kui signaale ei leitud, kuvab teate.
 
     kapital, tehingud = backtest(hinnad, tulemused) # Simuleerib kauplemist signaalide põhjal.
-    kapital_bh = buy_and_hold(hinnad) # Arvutab võrdluseks buy-and-hold strateegia tulemuse.
+    kapital_bh = buy_and_hold(hinnad, algus=pikk_n - 1) # Arvutab võrdluseks buy-and-hold strateegia tulemuse.
 
     prindi_tulemused(tehingud, kapital, kapital_bh, andmed.index)
     joonista_graafik(andmed.index, hinnad, lühike_keskmine, pikk_keskmine, tulemused, kapital, kapital_bh) 
