@@ -63,6 +63,20 @@ Kriisiperioodil (SPY 2007–2010) oli strateegia buy-and-hold'ist parem: tootlus
 
 Kokkuvõttes ei tõsta MA20/MA50 ristumine meie testides tootlust, vaid vähendab eelkõige riski ehk suurimat langust. Kasumlikud olid umbes pooled tehingud (6/11 ja 5/11), seega tuleb strateegia tulu mõnest suurest tehingust, mitte sellest, et enamik tehinguid õnnestuks.
 
+## Tehisaru kasutamine
+
+Kasutasime projekti käigus tehisaru (Claude) järgmistel eesmärkidel:
+
+- **README vormistamine** – uurisime, kuidas käske ülejäänud tekstist koodiplokkidena välja tuua.
+- **GitHub** – lasime selgitada GitHubi veateateid, mis aitas meil GitHubi tööpõhimõttest üldiselt paremini aru saada.
+- **Andmete kuju** – lasime tehisaru visualiseerida, mis kujul Yahoo Finance'ist andmed alla laaditakse, et saaksime nendega edaspidi hõlpsamalt töötada.
+- **Andmete laadimise funktsioon** – kood ei töötanud mitu korda ja küsisime tehisarult nõu. Selgus, et olime `try` järel `except`-i kirjutamata jätnud, ja lisasime selle.
+- **Liikuvad keskmised** – palusime selgitada liikuvate keskmiste kontseptsiooni üldiselt.
+- **Signaalide funktsioon** – palusime tehisarul leida erijuhte, millega me algses koodis arvestanud ei olnud.
+- **main()** – kasutasime tehisaru abi, et teisendada andmetabel `squeeze()` ja `tolist()` abil järjendiks.
+- **Beetaversioon** – tehisaru aitas koostada beetaversiooni plaani, vaatas üle backtesti funktsioonid ja leidis vead (nt valed argumendid ja taanded). Lisaks aitas ta docstringide ja testimise tulemuste tabeli vormistusega. Tabeli numbrid saime oma programmi käivitades.
+
+Funktsioonide loogika kirjutasime ise. Tehisaru kasutasime peamiselt selgituste saamiseks, koodi ülevaatamiseks ja vigade leidmiseks.
 ## NB!
 
 Programmi tuvastatud ostu- ja müügisignaalid tulenevad vanade andmete analüüsist. Need ei taga tulevikus tootlust ega kujuta endast investeerimissoovitusi.
