@@ -5,6 +5,8 @@
 from funktsioonid import laadi_andmed, liikuv_keskmine, signaalid, küsi_tähis, küsi_kuupäev, küsi_periood, küsi_perioodid, prindi_tulemused, joonista_graafik, backtest, buy_and_hold, küsi_kuupäevad
 
 def main():
+   """Küsib kasutajalt sisendid, laadib andmed, arvutab signaalid ja backtesti
+    ning kuvab tulemused ja graafiku."""
    
     tähis = küsi_tähis() # Küsib kasutajalt aktsia tähist.
     algus, lõpp = küsi_kuupäevad() # Küsib kasutajalt algus- ja lõppkuupäeva.
