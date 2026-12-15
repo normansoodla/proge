@@ -1,3 +1,7 @@
+# Teema: Aktsiahinna analüüs liikuvate keskmiste abil
+# Autorid: Norman Soodla, Karl Oskar Veidebaum
+# Allikad: yfinance, pandas ja matplotlib dokumentatsioon; Claude (vt README)
+
 from funktsioonid import backtest
 
 hinnad = [10, 10, 10, 12, 12, 15, 15, 14, 14, 14]
