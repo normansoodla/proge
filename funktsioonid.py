@@ -28,7 +28,7 @@ def laadi_andmed(tähis, algus, lõpp): # Defineerib funktsiooni parameetritega 
         print("Andmete laadimisel tekkis viga ", viga)
         return None
 def liikuv_keskmine(hinnad, n):     #hinnad on hindade järjend, n on paevade arv
-     """Arvutab hindade n-päeva liikuva keskmise.
+    """Arvutab hindade n-päeva liikuva keskmise.
     Tagastab hindadega sama pika järjendi, mille esimesed n-1 väärtust on None."""
     
     tulemus = []                    #järjend, kuhu salvestatakse liikuvate keskmiste väärtused
@@ -128,7 +128,7 @@ def küsi_kuupäevad(): # Kontrollib, et algus kuupäev oleks enne lõppkuupäev
             print("Alguskuupäev peab olema enne lõppkuupäeva. Palun proovi uuesti.")
 
 def küsi_periood(tekst): # Küsib kasutajatlt liikuva keskmise perioodi ja kontrollib selle formaati.
-      """Küsib liikuva keskmise perioodi, kuni see on täisarv, mis on suurem kui 1. Tagastab selle."""
+    """Küsib liikuva keskmise perioodi, kuni see on täisarv, mis on suurem kui 1. Tagastab selle."""
     
     while True:
         try:
@@ -217,7 +217,7 @@ def joonista_graafik(kuupäevad, hinnad, lühike_keskmine, pikk_keskmine, signaa
     plt.show()
 
 def backtest(hinnad, signaalid, algkapital=1000, kulu=0.001): #Simuleerib kauplemist signaalide põhjal. Signaali järgi tehakse tehing järgmise päeva hinnaga (signaal päeval i-1 → tehing päeval i).
-     """Simuleerib kauplemist signaalide põhjal. Tehing tehakse signaalile järgneva päeva hinnaga.
+    """Simuleerib kauplemist signaalide põhjal. Tehing tehakse signaalile järgneva päeva hinnaga.
     Tagastab (kapital, tehingud): kapital on portfelli väärtus iga päeva kohta,
     tehingud on sõnastike järjend võtmetega ost, ostuhind, myyk, myygihind, tulemus."""
     
