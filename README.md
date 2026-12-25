@@ -1,86 +1,89 @@
-# Aktsiahinna analüüs
+# Moving-Average Crossover Backtester
 
-## Projekti kirjeldus
+A Python program that analyses historical stock prices with moving averages, finds buy and sell signals from their crossings, and backtests the resulting strategy against buy-and-hold.
 
-Projekt on Pythoni programm, mis võimaldab analüüsida aktsiate ajaloolisi hinnaandmeid liikuvate keskmiste abil. Programm kasutab Yahoo Finance'i andmeid, et uurida aktsiate hinnaliikumisi ning neist järeldada võimalikke ostu- ja müügisignaale.
+Originally built as a course project for *Programmeerimine* (LTAT.03.001) at the University of Tartu, autumn 2026.
 
-Programmi abil saab kasutaja valida analüüsitava aktsia ja ajavahemiku ning tutvuda analüüsi tulemustega.
+## What it does
 
-## Projekti eesmärk
+- Asks for a stock ticker and a date range.
+- Downloads historical prices from Yahoo Finance (adjusted for dividends and splits).
+- Computes a short and a long moving average (e.g. MA20 and MA50).
+- Generates a **buy** signal when the short average crosses above the long one and a **sell** signal when it crosses below.
+- **Backtests** the strategy:
+  - trades are executed at the price of the day *after* the signal, to avoid look-ahead bias;
+  - each trade pays a transaction cost (0.1% by default);
+  - the benchmark is buy-and-hold, starting on the first day the strategy can give a signal, so both start from the same day.
+- Reports total return, maximum drawdown and the full trade history.
+- Plots the price, both moving averages and the signals, plus the portfolio value of the strategy and of buy-and-hold.
 
-Projekti eesmärk on õppida kasutama Pythonit finantsandmete töötlemiseks ja analüüsimiseks ning luua tööriist aktsiahindade analüüsimiseks.
+## Files
 
-## Programmi töö
+- `main.py` – runs the program: asks for input and coordinates the functions.
+- `functions.py` – data loading, moving averages, signal detection, backtest, performance metrics and plotting.
+- `tests.py` – unit test for the backtest.
+- `requirements.txt` – Python packages used.
+- `.gitignore` – files and folders not added to the repository.
 
-- Analüüsitava aktsia määramine.
-- Ajavahemiku määramine, mille ajal aktsia hindu uuritakse.
-- Aktsia ajalooliste hinnaandmete Yahoo Finance'ist alla laadimine.
-- Aktsia hindade põhjal liikuvate keskmiste arvutamine.
-- Liikuvate keskmiste võrdlemise tulemusel, võimalike ostu- ja müügisignaalide tuvastamine.
-- Analüüsi tulemuste kasutajale esitamine.
-- Aktsia ajalooliste hindade, liikuvate keskmiste ja tuvastatud signaalide graafikul kujutamine.
+## How to run
 
-## Failide kirjeldus
+You need Python installed.
 
-- "README.md" - projekti tutvustus.
-- "main.py" - programmi käivitamine, kasutajalt sisendi küsimine ja funktsioonide töö korraldamine.
-- "funktsioonid.py" - programmis kasutatavad funktsioonid: andmete laadimine, liikuvate keskmiste arvutamine, signaalide tuvastamine ja graafiku loomine.
-- "requirements.txt" - projektis kasutatavate Pythoni teekide loend.
-- ".gitignore" - failid ja kaustad, mida ei lisata GitHubi repositooriumisse.
-
-## Programmi käivitamisjuhend
-
-Programmi kasutamiseks peab arvutis olema paigaldatud Python.
-1. Laadi porjekt Githubist alla või klooni see enda arvutisse.
-2. Ava Powershell või muu terminal ja liigu projekti kausta.
-3. Paigalda vajalikud teegid käsuga:
+1. Clone or download the repository.
+2. Open a terminal in the project folder.
+3. Install the packages:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-4. Käivita programm käsuga:
+4. Run the program:
 
 ```bash
 python main.py
 ```
-5. Sisesta programmi küsitavad andmed.
 
-## Testimise tulemused
+5. Enter the ticker, dates and moving-average periods when asked.
 
-Programmi testiti kahel erineval turuperioodil. Mõlemal juhul kasutati liikuvaid keskmisi MA20 ja MA50, algkapitali 1000 $ ja tehingukulu 0,1%. Buy-and-hold'i võrdlus algab samast päevast, kust strateegia saab esimest korda signaali anda (pika keskmise esimene päev).
+Run the test with `python tests.py` (or `pytest tests.py`).
 
-| Aktsia | Periood | Turg | Strateegia tootlus | Buy-and-hold tootlus | Strateegia suurim langus | Buy-and-hold suurim langus | Tehinguid (kasumlikke) |
+## Results
+
+The program was tested on two market periods. Both runs used MA20 and MA50, a starting capital of $1,000 and a 0.1% transaction cost. Buy-and-hold starts on the same day the strategy can first give a signal (the first day of the long average).
+
+| Stock | Period | Market | Strategy return | Buy-and-hold return | Strategy max drawdown | Buy-and-hold max drawdown | Trades (profitable) |
 |---|---|---|---|---|---|---|---|
-| AAPL | 13.04.2023 – 09.11.2026 | tõusev | +40,6% | +85,9% | −23,9% | −33,4% | 11 (6) |
-| SPY | 01.01.2007 – 31.12.2010 | langev (2008. a kriis) | +2,7% | −2,0% | −28,9% | −55,2% | 11 (5) |
+| AAPL | 2023-04-13 – 2026-11-09 | rising | +40.6% | +85.9% | −23.9% | −33.4% | 11 (6) |
+| SPY | 2007-01-01 – 2010-12-31 | falling (2008 crisis) | +2.7% | −2.0% | −28.9% | −55.2% | 11 (5) |
 
-### Järeldused
+### Conclusions
 
-Tõusval turul (AAPL) teenis liikuvate keskmiste strateegia ligi poole vähem kui buy-and-hold (+40,6% vs +85,9%). Ristumise signaalid tulevad hilinemisega, nii et osa tõusust jääb turult väljas olles vahele. Samas oli strateegia suurim langus väiksem (−23,9% vs −33,4%).
+In a rising market (AAPL) the moving-average strategy earned roughly half as much as buy-and-hold (+40.6% vs +85.9%). Crossover signals arrive late, so the strategy is out of the market for part of the rise. Its maximum drawdown was smaller, though (−23.9% vs −33.4%).
 
-Kriisiperioodil (SPY 2007–2010) oli strateegia buy-and-hold'ist parem: tootlus oli +2,7% vs −2,0% ja suurim langus peaaegu poole väiksem (−28,9% vs −55,2%), sest müügisignaal viis 2008. aasta krahhi ajal turult välja.
+During the crisis period (SPY 2007–2010) the strategy beat buy-and-hold: +2.7% vs −2.0%, with a maximum drawdown almost half as large (−28.9% vs −55.2%), because a sell signal took it out of the market during the 2008 crash.
 
-Kokkuvõttes ei tõsta MA20/MA50 ristumine meie testides tootlust, vaid vähendab eelkõige riski ehk suurimat langust. Kasumlikud olid umbes pooled tehingud (6/11 ja 5/11), seega tuleb strateegia tulu mõnest suurest tehingust, mitte sellest, et enamik tehinguid õnnestuks.
+Overall, in our tests the MA20/MA50 crossover did not increase returns; it mainly reduced risk, i.e. the maximum drawdown. Only about half of the trades were profitable (6/11 and 5/11), so the strategy's result comes from a few large trades rather than from most trades succeeding. With 11 trades per test, these results are illustrative, not statistically significant.
 
-## Tehisaru kasutamine
+## Use of AI
 
-Kasutasime projekti käigus tehisaru (Claude) järgmistel eesmärkidel:
+We used AI (Claude) during the project for the following:
 
-- **README vormistamine** – uurisime, kuidas käske ülejäänud tekstist koodiplokkidena välja tuua.
-- **GitHub** – lasime selgitada GitHubi veateateid, mis aitas meil GitHubi tööpõhimõttest üldiselt paremini aru saada.
-- **Andmete kuju** – lasime tehisaru visualiseerida, mis kujul Yahoo Finance'ist andmed alla laaditakse, et saaksime nendega edaspidi hõlpsamalt töötada.
-- **Andmete laadimise funktsioon** – kood ei töötanud mitu korda ja küsisime tehisarult nõu. Selgus, et olime `try` järel `except`-i kirjutamata jätnud, ja lisasime selle.
-- **Liikuvad keskmised** – palusime selgitada liikuvate keskmiste kontseptsiooni üldiselt.
-- **Signaalide funktsioon** – palusime tehisarul leida erijuhte, millega me algses koodis arvestanud ei olnud.
-- **main()** – kasutasime tehisaru abi, et teisendada andmetabel `squeeze()` ja `tolist()` abil järjendiks.
-- **Beetaversioon** – tehisaru aitas koostada beetaversiooni plaani, vaatas üle backtesti funktsioonid ja leidis vead (nt valed argumendid ja taanded). Lisaks aitas ta docstringide ja testimise tulemuste tabeli vormistusega. Tabeli numbrid saime oma programmi käivitades.
+- **README formatting** – how to show commands as code blocks.
+- **GitHub** – explaining GitHub error messages, which helped us understand how GitHub works in general.
+- **Data format** – visualising the shape of the data downloaded from Yahoo Finance, so we could work with it more easily.
+- **Data-loading function** – the code failed several times and we asked for advice; it turned out we had left out the `except` after `try`, and we added it.
+- **Moving averages** – explaining the concept of moving averages in general.
+- **Signal function** – finding edge cases our original code did not handle.
+- **main()** – converting the data table to a list with `squeeze()` and `tolist()`.
+- **Beta version** – planning the beta version, reviewing the backtest functions and finding bugs (e.g. wrong arguments and indentation), and help with formatting the docstrings and the results table. The numbers in the table come from running our program.
+- **Translation** – the original version was written in Estonian; the English translation of the code and this README was made with Claude.
 
-Funktsioonide loogika kirjutasime ise. Tehisaru kasutasime peamiselt selgituste saamiseks, koodi ülevaatamiseks ja vigade leidmiseks.
-## NB!
+We wrote the logic of the functions ourselves. AI was used mainly for explanations, code review and finding bugs.
 
-Programmi tuvastatud ostu- ja müügisignaalid tulenevad vanade andmete analüüsist. Need ei taga tulevikus tootlust ega kujuta endast investeerimissoovitusi.
+## Disclaimer
 
-## Projekti autorid
+The buy and sell signals come from analysing past data. They do not guarantee future returns and are not investment advice.
+
+## Authors
 
 Norman Soodla, Karl Oskar Veidebaum
